@@ -102,7 +102,12 @@ public:
 	void ImGuiDebugPanel(const std::string& panelName = "Debug");
 	void UnitTests();
 
+	typedef std::map<int, std::string> ErrorMarkers;
+	void SetErrorMarkers(const ErrorMarkers& aMarkers) { mErrorMarkers = aMarkers; }
+	int GetTotalLines() const { return (int)mLines.size(); }
 private:
+
+	ErrorMarkers mErrorMarkers;
 	// ------------- Generic utils ------------- //
 
 	static inline ImVec4 U32ColorToVec4(ImU32 in)
