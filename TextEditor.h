@@ -20,6 +20,8 @@ public:
 	TextEditor();
 	~TextEditor();
 
+	int getTextSize();
+
 	enum class PaletteId
 	{
 		Dark, Light, Mariana, RetroBlue

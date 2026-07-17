@@ -30,6 +30,15 @@ TextEditor::~TextEditor()
 {
 }
 
+int TextEditor::getTextSize(){
+	int size = 0;
+	for (auto & line : mLines){
+		size += line.size() + 1;
+	}
+	size -= 1;
+	return size;
+}
+
 void TextEditor::SetPalette(PaletteId aValue)
 {
 	mPaletteId = aValue;
