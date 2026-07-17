@@ -11,6 +11,9 @@
 #include "imgui.h" // for imGui::GetCurrentWindow()
 
 
+bool TextEditor::sEditing = false;
+bool TextEditor::sEditingLast = false;
+
 struct TextEditor::RegexList {
     std::vector<std::pair<boost::regex, TextEditor::PaletteIndex>> mValue;
 };
@@ -22,6 +25,7 @@ struct TextEditor::RegexList {
 TextEditor::TextEditor()
     : mRegexList(std::make_shared<RegexList>())
 {
+	mActive = false;
 	SetPalette(defaultPalette);
 	mLines.push_back(Line());
 }
@@ -436,6 +440,11 @@ bool TextEditor::Render(const char* aTitle, bool aParentIsFocused, const ImVec2&
 	ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0.0f, 0.0f));
 
 	ImGui::BeginChild(aTitle, aSize, aBorder, ImGuiWindowFlags_HorizontalScrollbar | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoNavInputs);
+
+	mActive = ImGui::IsWindowFocused();
+	if(mActive){
+		TextEditor::sEditing = true;
+	}
 
 	bool isFocused = ImGui::IsWindowFocused();
 	HandleKeyboardInputs(aParentIsFocused);

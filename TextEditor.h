@@ -15,12 +15,15 @@
 class IMGUI_API TextEditor
 {
 public:
+    static bool sEditing, sEditingLast;
 	// ------------- Exposed API ------------- //
 
 	TextEditor();
 	~TextEditor();
 
 	int getTextSize();
+	bool mActive;
+	bool isActive() const { return mActive; }
 
 	enum class PaletteId
 	{
