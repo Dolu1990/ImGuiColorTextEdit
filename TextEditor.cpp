@@ -61,6 +61,9 @@ void TextEditor::SetPalette(PaletteId aValue)
 	case PaletteId::RetroBlue:
 		palletteBase = &(GetRetroBluePalette());
 		break;
+	case PaletteId::Void:
+		palletteBase = &(GetVoidPalette());
+		break;
 	}
 	/* Update palette with the current alpha from style */
 	for (int i = 0; i < (int)PaletteIndex::Max; ++i)
@@ -2956,6 +2959,35 @@ const TextEditor::Palette& TextEditor::GetRetroBluePalette()
 			0x80808040, // Current line fill (inactive)
 			0x00000040, // Current line edge
 		} };
+	return p;
+}
+
+const TextEditor::Palette& TextEditor::GetVoidPalette()
+{
+	const static Palette p = { {
+		0xdcdfe4ff,	// Default
+		0xe06c75ff,	// Keyword
+		0xe5c07bff,	// Number
+		0x98c379ff,	// String
+		0xe0a070ff, // Char literal
+		0x6a7384ff, // Punctuation
+		0x808040ff,	// Preprocessor
+		0xdcdfe4ff, // Identifier
+		0x61afefff, // Known identifier
+		0xc678ddff, // Preproc identifier
+		0x3696a2ff, // Comment (single line)
+		0x3696a2ff, // Comment (multi line)
+		0x101010ff, // Background
+		0xe0e0e0ff, // Cursor
+		0x2060a080, // Selection
+		0xff200080, // ErrorMarker
+		0xffffff15, // ControlCharacter
+		0x0080f040, // Breakpoint
+		0x7a8394ff, // Line number
+		0x00000040, // Current line fill
+		0x80808040, // Current line fill (inactive)
+		0xa0a0a040, // Current line edge
+	} };
 	return p;
 }
 
